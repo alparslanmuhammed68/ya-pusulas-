@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f5c5a" />
+  <title>Yağ Pusulası</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 5 L14.5 12 L12 19 L9.5 12 Z" fill="currentColor"/></svg>
+      </span>
+      <span id="pageTitle">Yağ Pusulası</span>
+    </div>
+    <button class="icon-btn" id="btnSettings" aria-label="Ayarlar">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <!-- ARA -->
+    <section class="tab active" id="tab-search">
+      <form class="searchbar" id="searchForm">
+        <input id="q" type="search" placeholder="Ürün ara: labne, beyaz peynir, Pınar…" autocomplete="off" enterkeyhint="search" />
+        <button type="submit" class="btn primary">Ara</button>
+      </form>
+      <div class="row gap">
+        <button class="btn scan" id="btnScan">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3 5h2v14H3zm3 0h1v14H6zm2 0h2v14H8zm3 0h1v14h-1zm2 0h3v14h-3zm4 0h1v14h-1zm2 0h2v14h-2z"/></svg>
+          Barkod okut
+        </button>
+        <button class="btn ghost" id="btnManualBarcode">Barkodu yaz</button>
+      </div>
+      <label class="switch-row">
+        <input type="checkbox" id="onlyTR" checked />
+        <span>Önce Türkiye'de satılan ürünler</span>
+      </label>
+      <div id="searchStatus" class="muted small"></div>
+      <div id="results" class="list"></div>
+      <div id="homeBlock">
+        <h3 class="section-h">Son baktıkların</h3>
+        <div id="recent" class="list"></div>
+        <button class="btn ghost full" id="btnAddManual">+ Etiketten ürün ekle</button>
+        <div class="info-card">
+          <b>Nasıl okunur?</b>
+          <p>LDL için asıl önemli olan <b>doymuş</b> ve <b>trans</b> yağdır. Renk, 100 g'daki doymuş yağa göre verilir:
+          <span class="badge g">≤1,5 g düşük</span> <span class="badge a">1,5–5 g orta</span> <span class="badge r">&gt;5 g yüksek</span></p>
+          <p>Toplam yağı yüksek olsa da doymamış yağdan zengin ürünler (zeytinyağı, ceviz, fındık, balık) LDL açısından genellikle iyi seçimlerdir.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KARŞILAŞTIR -->
+    <section class="tab" id="tab-compare">
+      <div class="row between">
+        <div class="seg" id="cmpMode">
+          <button data-mode="100" class="on">100 g</button>
+          <button data-mode="portion">Porsiyon</button>
+        </div>
+        <button class="btn ghost small-btn" id="btnClearCompare">Temizle</button>
+      </div>
+      <div id="compareBox"></div>
+    </section>
+
+    <!-- GÜNLÜK -->
+    <section class="tab" id="tab-log">
+      <div class="daynav">
+        <button class="icon-btn" id="dayPrev" aria-label="Önceki gün">‹</button>
+        <div id="dayLabel"></div>
+        <button class="icon-btn" id="dayNext" aria-label="Sonraki gün">›</button>
+      </div>
+      <div class="card" id="dayTotals"></div>
+      <h3 class="section-h">Son 7 gün · doymuş yağ</h3>
+      <div class="card" id="weekChart"></div>
+      <h3 class="section-h">Kayıtlar</h3>
+      <div id="logList" class="list"></div>
+      <p class="muted small center">Ürün eklemek için Ara sekmesinden ürünü açıp “Günlüğe ekle”ye dokun.</p>
+    </section>
+  </main>
+
+  <nav class="bottomnav">
+    <button data-tab="search" class="on">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M10 4a6 6 0 1 0 3.6 10.8l4.8 4.8 1.4-1.4-4.8-4.8A6 6 0 0 0 10 4zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg>
+      <span>Ara</span>
+    </button>
+    <button data-tab="compare">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M4 20h4V10H4zm6 0h4V4h-4zm6 0h4v-7h-4z"/></svg>
+      <span>Karşılaştır <b id="cmpCount" class="count"></b></span>
+    </button>
+    <button data-tab="log">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg>
+      <span>Günlük</span>
+    </button>
+  </nav>
+
+  <!-- Ürün detayı -->
+  <div class="overlay" id="detail" hidden>
+    <div class="overlay-head">
+      <button class="icon-btn" data-close="detail" aria-label="Geri">‹</button>
+      <span>Ürün</span>
+    </div>
+    <div class="overlay-body" id="detailBody"></div>
+  </div>
+
+  <!-- Elle ürün / düzeltme formu -->
+  <div class="overlay" id="editor" hidden>
+    <div class="overlay-head">
+      <button class="icon-btn" data-close="editor" aria-label="Geri">‹</button>
+      <span id="editorTitle">Etiketten ürün ekle</span>
+    </div>
+    <form class="overlay-body form" id="editorForm">
+      <p class="muted small">Ambalajdaki “100 g için” sütununu gir. Boş bıraktığın alanlar “bilinmiyor” sayılır.</p>
+      <label>Ürün adı<input name="name" required /></label>
+      <label>Marka<input name="brand" /></label>
+      <label>Barkod (varsa)<input name="code" inputmode="numeric" /></label>
+      <div class="grid2">
+        <label>Enerji (kcal)<input name="kcal" inputmode="decimal" /></label>
+        <label>Toplam yağ (g)<input name="fat" inputmode="decimal" /></label>
+        <label>Doymuş yağ (g)<input name="sat" inputmode="decimal" /></label>
+        <label>Trans yağ (g)<input name="trans" inputmode="decimal" /></label>
+        <label>Tekli doymamış (g)<input name="mono" inputmode="decimal" /></label>
+        <label>Çoklu doymamış (g)<input name="poly" inputmode="decimal" /></label>
+        <label>Kolesterol (mg)<input name="chol" inputmode="decimal" /></label>
+        <label>Lif (g)<input name="fiber" inputmode="decimal" /></label>
+        <label>Tuz (g)<input name="salt" inputmode="decimal" /></label>
+        <label>Porsiyon (g)<input name="servingG" inputmode="decimal" /></label>
+      </div>
+      <button class="btn primary full" type="submit">Kaydet</button>
+    </form>
+  </div>
+
+  <!-- Ayarlar -->
+  <div class="overlay" id="settings" hidden>
+    <div class="overlay-head">
+      <button class="icon-btn" data-close="settings" aria-label="Geri">‹</button>
+      <span>Ayarlar</span>
+    </div>
+    <form class="overlay-body form" id="settingsForm">
+      <h3 class="section-h">Günlük doymuş yağ hedefi</h3>
+      <label>Günlük enerji (kcal)<input name="kcal" inputmode="numeric" /></label>
+      <label>Doymuş yağ, enerjinin yüzde kaçı olsun?
+        <select name="pct">
+          <option value="5">%5</option>
+          <option value="6">%6 (LDL yüksekliğinde sık önerilen)</option>
+          <option value="7">%7</option>
+          <option value="10">%10 (genel nüfus üst sınırı)</option>
+        </select>
+      </label>
+      <label>…ya da doğrudan gram gir (boşsa yukarıdan hesaplanır)<input name="manualLimit" inputmode="decimal" placeholder="örn. 13" /></label>
+      <div class="info-card" id="limitPreview"></div>
+      <button class="btn primary full" type="submit">Kaydet</button>
+
+      <h3 class="section-h">Veri</h3>
+      <button class="btn ghost full" type="button" id="btnExport">Günlüğü dışa aktar (CSV)</button>
+      <p class="muted small">Ürün verileri <b>Open Food Facts</b>'ten gelir (açık veritabanı, ODbL lisansı). Değerleri gönüllüler girer; hatalı ya da eksik olabilir. Şüphede ambalajdaki etiketi esas al ve “Değerleri düzelt” ile kendi kaydını oluştur.</p>
+      <p class="muted small">Bu uygulama bir beslenme aracıdır; tedavi kararlarının yerine geçmez.</p>
+    </form>
+  </div>
+
+  <!-- Gram girme penceresi -->
+  <div class="sheet-bg" id="sheetBg" hidden>
+    <div class="sheet" id="sheet"></div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "appId": "com.alparslan.yagpusulasi",
+  "appName": "Yağ Pusulası",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#0f5c5a"
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}
